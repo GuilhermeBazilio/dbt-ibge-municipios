@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_ibge_populacao
+    description: "Dados brutos de população por município (IBGE 2022)"
+
+  - name: int_populacao_limpa
+    description: "População limpa com UF separada"
+    columns:
+      - name: municipio_id
+        tests:
+          - not_null
+          - unique
+      - name: populacao
+        tests:
+          - not_null
+
+  - name: mart_populacao_por_uf
+    description: "Agregação de população por estado"
+    columns:
+      - name: uf
+        tests:
+          - not_null
+          - unique
